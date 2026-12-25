@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Dahua ASI access controller",
+        "description": "Enter the device's IP address and login (the same ones used in ConfigTool/SmartPSS).",
+        "data": {
+          "host": "Host (IP address)",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid username or password.",
+      "cannot_connect": "Could not connect to the device at that address/port.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  }
+}

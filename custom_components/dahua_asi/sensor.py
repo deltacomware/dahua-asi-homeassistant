@@ -9,6 +9,7 @@ import logging
 import voluptuous as vol
 
 from homeassistant.components.sensor import PLATFORM_SCHEMA, SensorEntity
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
@@ -50,6 +51,22 @@ async def async_setup_platform(
         config[CONF_USERNAME],
         config[CONF_PASSWORD],
         config[CONF_NAME],
+    )
+    async_add_entities([entity])
+
+
+async def async_setup_entry(
+    hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
+) -> None:
+    """Set up the access-log sensor from a config entry (UI-based setup)."""
+    data = entry.data
+    entity = DahuaAsiAccessSensor(
+        hass,
+        data[CONF_HOST],
+        data[CONF_PORT],
+        data[CONF_USERNAME],
+        data[CONF_PASSWORD],
+        f"{entry.title} - zadnji pristup",
     )
     async_add_entities([entity])
 

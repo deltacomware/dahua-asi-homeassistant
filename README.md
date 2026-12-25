@@ -34,7 +34,14 @@ Copy `custom_components/dahua_asi/` into your Home Assistant `config/custom_comp
 
 ## Configuration
 
-This integration is configured via YAML (`configuration.yaml`), not the UI.
+### Via the UI (recommended)
+
+Settings → Devices & services → **Add integration** → search for
+**Dahua ASI Access Control** → enter the device's host/port/username/password.
+This creates both the `lock` and `sensor` entities for that device in one go,
+and validates the login before saving.
+
+### Via YAML (still supported)
 
 ```yaml
 lock:
@@ -54,9 +61,10 @@ sensor:
     name: "Front Door Last Access"
 ```
 
-Each platform opens its own connection to the device, so the two entities
-above can be configured independently (e.g. on different instances, or
-skip the sensor if you only want the lock).
+Each YAML platform opens its own connection to the device, so the two
+entities above can be configured independently (e.g. on different instances,
+or skip the sensor if you only want the lock). Existing YAML configurations
+keep working after updating; you don't need to migrate to the UI.
 
 ## Notes / limitations
 
