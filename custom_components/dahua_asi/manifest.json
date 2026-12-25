@@ -1,0 +1,9 @@
+{
+  "domain": "dahua_asi",
+  "name": "Dahua ASI Access Control",
+  "codeowners": ["@deltacomware"],
+  "documentation": "https://github.com/deltacomware/dahua-asi-homeassistant",
+  "issue_tracker": "https://github.com/deltacomware/dahua-asi-homeassistant/issues",
+  "iot_class": "local_push",
+  "version": "1.0.0"
+}
