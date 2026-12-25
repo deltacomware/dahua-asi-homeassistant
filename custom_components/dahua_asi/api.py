@@ -6,6 +6,7 @@ Speaks the modern DHIP JSON-RPC-over-TCP protocol used by SmartPSS/ConfigTool.
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime
 import hashlib
 import json
 import logging
@@ -72,6 +73,10 @@ class DahuaAsiClient:
 
         self._reader_task = asyncio.create_task(self._reader_loop())
         await self._login()
+        try:
+            await self.set_time()
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.warning("Dahua ASI %s: could not sync device clock (%s)", self._host, err)
         self._keepalive_task = asyncio.create_task(self._keepalive_loop())
 
     async def stop(self) -> None:
@@ -271,6 +276,21 @@ class DahuaAsiClient:
             return bool(r2.get("result"))
         finally:
             await self.call("accessControl.destroy", None, object_=obj)
+
+    async def set_time(self) -> bool:
+        """Push Home Assistant's current local time to the device's clock.
+
+        Access-schedule windows (card validity, time periods) are evaluated
+        against the device's own RTC, which can drift or reset (e.g. after a
+        power outage), silently making otherwise-valid cards look "expired".
+        Called automatically on every successful login/reconnect.
+        """
+        now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        r = await self.call("global.setCurrentTime", {"time": now_str})
+        ok = bool(r.get("result"))
+        if ok:
+            _LOGGER.debug("Dahua ASI %s: device clock synced to %s", self._host, now_str)
+        return ok
 
     async def subscribe_events(self, codes: list[str]) -> None:
         r = await self.call("eventManager.factory.instance")

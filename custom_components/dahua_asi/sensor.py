@@ -20,14 +20,14 @@ from .api import DahuaAsiClient, DahuaAuthError, DahuaConnectionError
 _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_PORT = 37777
-DEFAULT_NAME = "Dahua zadnji pristup"
+DEFAULT_NAME = "Dahua Last Access"
 RECONNECT_DELAY = 15
 
 METHOD_NAMES = {
-    0: "Lozinka/tastatura",
-    1: "Kartica",
-    2: "Otisak prsta",
-    4: "Daljinski (API/SmartPSS)",
+    0: "Password/Keypad",
+    1: "Card",
+    2: "Fingerprint",
+    4: "Remote (API/SmartPSS)",
 }
 
 PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
@@ -66,7 +66,7 @@ async def async_setup_entry(
         data[CONF_PORT],
         data[CONF_USERNAME],
         data[CONF_PASSWORD],
-        f"{entry.title} - zadnji pristup",
+        f"{entry.title} - Last Access",
     )
     async_add_entities([entity])
 

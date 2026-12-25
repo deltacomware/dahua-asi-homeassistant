@@ -20,7 +20,7 @@ from .api import DahuaAsiClient, DahuaAuthError, DahuaConnectionError
 _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_PORT = 37777
-DEFAULT_NAME = "Dahua vrata"
+DEFAULT_NAME = "Dahua Door"
 RECONNECT_DELAY = 15
 POLL_INTERVAL = 60
 
